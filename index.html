@@ -117,7 +117,7 @@
                     <p>Terminal</p>
                 </div>
 
-                <div class="desktop-icon">
+                <div class="desktop-icon" id="settings-icon">
                     <span>⚙</span>
                     <p>Configurações</p>
                 </div>
@@ -219,6 +219,111 @@
                     </main>
 
                 </div>
+
+            </div>
+
+            <!-- Settings Window -->
+            <div class="app-window hidden" id="settings-window">
+
+                <div class="window-header">
+                    <h3>Configurações</h3>
+                    <button id="close-settings">X</button>
+                </div>
+
+            <div class="settings-content">
+
+                <h2>Configurações do Sistema</h2>
+                <p>Personalize sua experiência no NEXUS OS.</p>
+
+                <!-- Wallpaper Settings -->
+                <div class="settings-section">
+
+                    <h3>Personalização</h3>
+                    <p>Papel de parede da área de trabalho</p>
+
+                    <div class="wallpaper-options">
+
+                        <button class="wallpaper-button" data-wallpaper="default">
+                            Padrão
+                        </button>
+
+                        <button class="wallpaper-button" data-wallpaper="blue">
+                            Azul
+                        </button>
+
+                        <button class="wallpaper-button" data-wallpaper="dark">
+                            Escuro
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Audio Settings -->
+                <div class="settings-section">
+
+                    <h3>Áudio do Sistema</h3>
+                    <p>Controle o volume dos sons do NEXUS OS.</p>
+
+                    <div class="volume-control">
+
+                        <label for="volume-slider">Volume</label>
+
+                        <input
+                            type="range"
+                            id="volume-slider"
+                            min="0"
+                            max="100"
+                            value="100"
+                        >
+
+                        <span id="volume-value">100%</span>
+
+                    </div>
+
+                    <button id="mute-button" class="wallpaper-button">
+                        Silenciar Áudio
+                    </button>
+
+                </div>
+
+                <!-- System Information -->
+                <div class="settings-section">
+
+                    <h3>Informações do Sistema</h3>
+
+                    <div class="system-info">
+
+                        <div class="info-item">
+                            <span>Nome do sistema</span>
+                            <strong>NEXUS OS</strong>
+                        </div>
+
+                        <div class="info-item">
+                            <span>Versão</span>
+                            <strong>1.0</strong>
+                        </div>
+
+                        <div class="info-item">
+                            <span>Desenvolvedor</span>
+                            <strong>João Paulo</strong>
+                        </div>
+
+                        <div class="info-item">
+                            <span>Plataforma</span>
+                            <strong>Web</strong>
+                        </div>
+
+                        <div class="info-item">
+                            <span>Estado</span>
+                            <strong class="system-status">Em execução</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
 
             </div>
 

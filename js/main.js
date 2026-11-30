@@ -694,6 +694,126 @@ const fileContents = {
 
 };
 
+// SETTINGS APPLICATION
+
+// Get Settings elements
+const settingsIcon = document.getElementById("settings-icon");
+const settingsWindow = document.getElementById("settings-window");
+const closeSettings = document.getElementById("close-settings");
+
+// Open Settings window
+settingsIcon.addEventListener("click", function() {
+    openWindow(settingsWindow);
+});
+
+// Close Settings window
+closeSettings.addEventListener("click", function() {
+    closeWindow(settingsWindow);
+});
+
+// Enable dragging for Settings window
+makeDraggable(settingsWindow);
+
+// WALLPAPER SETTINGS
+
+// Get Desktop element and wallpaper buttons
+const desktopElement = document.querySelector(".desktop");
+const wallpaperButtons = document.querySelectorAll(".wallpaper-button");
+
+// Define available wallpapers
+const wallpapers = {
+    default: "radial-gradient(circle at 50% 50%, #10213D 0%, transparent 65%)",
+    blue: "radial-gradient(circle at 50% 50%, #0057B8 0%, #07152E 75%)",
+    dark: "radial-gradient(circle at 50% 50%, #252525 0%, #050505 75%)"
+};
+
+// Apply selected wallpaper
+function applyWallpaper(wallpaper) {
+
+    if (!wallpapers[wallpaper]) {
+        return;
+    }
+
+    desktopElement.style.backgroundImage = wallpapers[wallpaper];
+
+    // Update selected button
+    wallpaperButtons.forEach(function(button) {
+        button.classList.toggle(
+            "active",
+            button.dataset.wallpaper === wallpaper
+        );
+    });
+
+    // Save selected wallpaper
+    localStorage.setItem("nexusWallpaper", wallpaper);
+}
+
+// Handle wallpaper button clicks
+wallpaperButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        const selectedWallpaper = button.dataset.wallpaper;
+
+        applyWallpaper(selectedWallpaper);
+
+    });
+
+});
+
+// Load saved wallpaper
+const savedWallpaper = localStorage.getItem("nexusWallpaper");
+
+const initialWallpaper =
+    savedWallpaper && wallpapers[savedWallpaper]
+        ? savedWallpaper
+        : "default";
+
+applyWallpaper(initialWallpaper);
+
+// AUDIO SETTINGS
+
+// Get Audio Settings elements
+const volumeSlider = document.getElementById("volume-slider");
+const volumeValue = document.getElementById("volume-value");
+const muteButton = document.getElementById("mute-button");
+
+// Load saved audio preferences
+volumeSlider.value = Math.round(audioSystem.volume * 100);
+volumeValue.textContent = volumeSlider.value + "%";
+
+// Update mute button text
+function updateMuteButton() {
+
+    muteButton.textContent = audioSystem.enabled
+        ? "Silenciar Áudio"
+        : "Ativar Áudio";
+
+}
+
+// Change system volume
+volumeSlider.addEventListener("input", function() {
+
+    const volume = Number(volumeSlider.value);
+
+    audioSystem.setVolume(volume / 100);
+
+    volumeValue.textContent = volume + "%";
+
+});
+
+// Mute or enable system audio
+muteButton.addEventListener("click", function() {
+
+    audioSystem.setEnabled(!audioSystem.enabled);
+
+    updateMuteButton();
+
+});
+
+// Set initial button state
+updateMuteButton();
+
 // Get File Manager interface elements
 const filesList = document.getElementById("files-list");
 const currentFolder = document.getElementById("current-folder");

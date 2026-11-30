@@ -109,9 +109,12 @@ body {
     padding: 25px;
     position: relative;
 
-    background:
-        radial-gradient(circle at 50% 50%, #10213D 0%, transparent 65%),
-        var(--background);
+    background-color: var(--background);
+    background-image:
+        radial-gradient(circle at 50% 50%, #10213D 0%, transparent 65%);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 /* System header */
@@ -384,7 +387,8 @@ body {
 #close-notes,
 #close-terminal,
 #close-files,
-#close-preview {
+#close-preview,
+#close-settings {
     background: none;
     border: none;
 
@@ -397,7 +401,8 @@ body {
 #close-notes:hover,
 #close-terminal:hover,
 #close-files:hover,
-#close-preview:hover {
+#close-preview:hover,
+#close-settings:hover {
     color: #FF5555;
 }
 
@@ -672,4 +677,134 @@ body {
     text-align: center;
 
     margin-top: 30px;
+}
+
+/* Settings Application */
+
+.settings-content {
+    padding: 20px;
+    height: calc(100% - 60px);
+    overflow-y: auto;
+    color: var(--text-color);
+}
+
+.settings-content h2 {
+    color: var(--neon-cyan);
+    margin-bottom: 10px;
+}
+
+.settings-content p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* Settings Sections */
+
+.settings-section {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #176BFF15;
+    border: 1px solid #176BFF50;
+    border-radius: 8px;
+}
+
+.settings-section h3 {
+    color: var(--neon-cyan);
+    margin-bottom: 10px;
+}
+
+.wallpaper-options {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.wallpaper-button {
+    padding: 10px 15px;
+    background-color: #176BFF30;
+    color: white;
+    border: 1px solid var(--electric-blue);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.wallpaper-button:hover {
+    background-color: #176BFF70;
+    box-shadow: 0 0 10px #176BFF80;
+}
+
+/* Selected Wallpaper Button */
+
+.wallpaper-button.active {
+    background-color: #007BFF;
+    border: 1px solid var(--neon-cyan);
+    box-shadow: 0 0 12px #00D9FF90;
+    color: white;
+}
+
+/* Audio Settings */
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+    flex-wrap: wrap;
+}
+
+.volume-control label {
+    color: white;
+}
+
+#volume-slider {
+    flex: 1;
+    min-width: 120px;
+    accent-color: var(--neon-cyan);
+    cursor: pointer;
+}
+
+#volume-value {
+    color: var(--neon-cyan);
+    min-width: 45px;
+    text-align: right;
+}
+
+#mute-button {
+    margin-top: 5px;
+}
+
+/* System Information */
+
+.system-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background-color: #176BFF15;
+    border-radius: 5px;
+}
+
+.info-item span {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.info-item strong {
+    color: white;
+    font-size: 13px;
+    text-align: right;
+}
+
+.system-status {
+    color: #00FF99 !important;
 }
