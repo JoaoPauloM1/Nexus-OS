@@ -112,6 +112,11 @@
                     <p>Notas</p>
                 </div>
 
+                <div class="desktop-icon" id="calculator-icon">
+                    <span>▦</span>
+                    <p>Calculadora</p>
+                </div>
+
                 <div class="desktop-icon" id="terminal-icon">
                     <span>⌘</span>
                     <p>Terminal</p>
@@ -327,6 +332,66 @@
 
             </div>
 
+            <!-- Calculator Application Window -->
+            <div id="calculator-window" class="app-window hidden">
+
+                <div class="window-header">
+
+                    <h3>Calculadora</h3>
+
+                    <button id="close-calculator">✕</button>
+
+                </div>
+
+                <div class="calculator-content">
+
+                    <!-- Calculator display -->
+                    <div class="calculator-display">
+
+                        <div id="calculator-operation"></div>
+
+                        <input
+                            type="text"
+                            id="calculator-display"
+                            value="0"
+                            readonly
+                        >
+
+                    </div>
+                    <!-- Calculator buttons -->
+                    <div class="calculator-buttons">
+
+                        <button class="calculator-button function" data-action="clear">AC</button>
+                        <button class="calculator-button function" data-action="delete">⌫</button>
+                        <button class="calculator-button function" data-action="percent">%</button>
+                        <button class="calculator-button operator" data-action="divide">÷</button>
+
+                        <button class="calculator-button" data-number="7">7</button>
+                        <button class="calculator-button" data-number="8">8</button>
+                        <button class="calculator-button" data-number="9">9</button>
+                        <button class="calculator-button operator" data-action="multiply">×</button>
+
+                        <button class="calculator-button" data-number="4">4</button>
+                        <button class="calculator-button" data-number="5">5</button>
+                        <button class="calculator-button" data-number="6">6</button>
+                        <button class="calculator-button operator" data-action="subtract">−</button>
+
+                        <button class="calculator-button" data-number="1">1</button>
+                        <button class="calculator-button" data-number="2">2</button>
+                        <button class="calculator-button" data-number="3">3</button>
+                        <button class="calculator-button operator" data-action="add">+</button>
+
+                        <button class="calculator-button function" data-action="sign">+/−</button>
+                        <button class="calculator-button" data-number="0">0</button>
+                        <button class="calculator-button" data-action="decimal">.</button>
+                        <button class="calculator-button equals" data-action="calculate">=</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
             <!-- File Preview application window -->
             <div id="file-preview-window" class="app-window hidden">
 
@@ -365,6 +430,7 @@
             <div class="taskbar-apps">
                 <span>▤</span>
                 <span>▧</span>
+                <span>▦</span>
                 <span>⌘</span>
                 <span>⚙</span>
             </div>

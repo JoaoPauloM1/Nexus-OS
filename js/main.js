@@ -1163,3 +1163,235 @@ function makeDraggable(windowElement) {
 
 // Enable dragging for notes window
 makeDraggable(notesWindow);
+// CALCULATOR APPLICATION
+
+// Get Calculator elements
+const calculatorIcon = document.getElementById("calculator-icon");
+const calculatorWindow = document.getElementById("calculator-window");
+const closeCalculator = document.getElementById("close-calculator");
+const calculatorDisplay = document.getElementById("calculator-display");
+const calculatorButtons = document.querySelectorAll(".calculator-button");
+const calculatorOperation = document.getElementById("calculator-operation");
+
+// Open Calculator window
+calculatorIcon.addEventListener("click", function() {
+    openWindow(calculatorWindow);
+});
+
+// Close Calculator window
+closeCalculator.addEventListener("click", function() {
+    closeWindow(calculatorWindow);
+});
+
+// Enable dragging for Calculator window
+makeDraggable(calculatorWindow);
+
+// Calculator variables
+let currentInput = "0";
+let previousInput = null;
+let currentOperator = null;
+let shouldResetDisplay = false;
+
+// Update Calculator display
+function updateCalculatorDisplay() {
+    calculatorDisplay.value = currentInput;
+}
+
+// Reset Calculator
+function clearCalculator() {
+    currentInput = "0";
+    previousInput = null;
+    currentOperator = null;
+    shouldResetDisplay = false;
+
+    calculatorOperation.textContent = "";
+
+    updateCalculatorDisplay();
+}
+
+// Add number to display
+function inputNumber(number) {
+
+    if (shouldResetDisplay) {
+        currentInput = number;
+        shouldResetDisplay = false;
+    } else if (currentInput === "0") {
+        currentInput = number;
+    } else {
+        currentInput += number;
+    }
+
+    updateCalculatorDisplay();
+}
+
+// Add decimal point
+function inputDecimal() {
+
+    if (shouldResetDisplay) {
+        currentInput = "0";
+        shouldResetDisplay = false;
+    }
+
+    if (!currentInput.includes(".")) {
+        currentInput += ".";
+    }
+
+    updateCalculatorDisplay();
+}
+
+// Select mathematical operation
+function selectOperator(operator) {
+
+    if (currentOperator !== null && !shouldResetDisplay) {
+        calculateResult();
+    }
+
+    previousInput = Number(currentInput);
+    currentOperator = operator;
+    shouldResetDisplay = true;
+
+    const symbols = {
+        add: "+",
+        subtract: "−",
+        multiply: "×",
+        divide: "÷"
+    };
+
+    calculatorOperation.textContent =
+        previousInput + " " + symbols[operator];
+}
+
+// Calculate result
+function calculateResult() {
+
+    if (currentOperator === null || previousInput === null) {
+        return;
+    }
+
+    const secondInput = Number(currentInput);
+    let result;
+
+    const symbols = {
+        add: "+",
+        subtract: "−",
+        multiply: "×",
+        divide: "÷"
+    };
+
+    const expression =
+        previousInput + " " +
+        symbols[currentOperator] + " " +
+        secondInput + " =";
+
+    if (currentOperator === "divide" && secondInput === 0) {
+
+        currentInput = "Erro";
+        calculatorOperation.textContent = expression;
+
+        previousInput = null;
+        currentOperator = null;
+        shouldResetDisplay = true;
+
+        updateCalculatorDisplay();
+        return;
+    }
+
+    switch (currentOperator) {
+
+        case "add":
+            result = previousInput + secondInput;
+            break;
+
+        case "subtract":
+            result = previousInput - secondInput;
+            break;
+
+        case "multiply":
+            result = previousInput * secondInput;
+            break;
+
+        case "divide":
+            result = previousInput / secondInput;
+            break;
+
+    }
+
+    calculatorOperation.textContent = expression;
+
+    currentInput = String(Number(result.toPrecision(12)));
+    previousInput = null;
+    currentOperator = null;
+    shouldResetDisplay = true;
+
+    updateCalculatorDisplay();
+}
+
+// Handle calculator buttons
+calculatorButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        const number = button.dataset.number;
+        const action = button.dataset.action;
+
+        if (number !== undefined) {
+            inputNumber(number);
+            return;
+        }
+
+        switch (action) {
+
+            case "clear":
+                clearCalculator();
+                break;
+
+            case "delete":
+                if (currentInput !== "Erro") {
+                    currentInput = currentInput.length > 1
+                        ? currentInput.slice(0, -1)
+                        : "0";
+
+                    updateCalculatorDisplay();
+                }
+                break;
+
+            case "percent":
+                if (currentInput !== "Erro") {
+                    currentInput = String(Number(currentInput) / 100);
+                    updateCalculatorDisplay();
+                }
+                break;
+
+            case "sign":
+                if (currentInput !== "Erro" && Number(currentInput) !== 0) {
+                    currentInput = String(Number(currentInput) * -1);
+                    updateCalculatorDisplay();
+                }
+                break;
+
+            case "decimal":
+                if (currentInput !== "Erro") {
+                    inputDecimal();
+                }
+                break;
+
+            case "add":
+            case "subtract":
+            case "multiply":
+            case "divide":
+                if (currentInput !== "Erro") {
+                    selectOperator(action);
+                }
+                break;
+
+            case "calculate":
+                if (currentInput !== "Erro") {
+                    calculateResult();
+                }
+                break;
+
+        }
+
+    });
+
+});
