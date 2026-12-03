@@ -11,6 +11,7 @@ const loadingPercentage = document.getElementById("loading-percentage");
 // Initialize system
 bootButton.addEventListener("click", function() {
 
+    audioSystem.play("boot");
     // Hide boot screen
     bootScreen.classList.add("hidden");
 
@@ -1044,6 +1045,7 @@ function focusWindow(windowElement) {
  // Open an application window
 function openWindow(windowElement) {
 
+    audioSystem.play("open");
     // Show window
     windowElement.classList.remove("hidden");
 
@@ -1070,6 +1072,7 @@ function openWindow(windowElement) {
 // Close an application window
 function closeWindow(windowElement) {
 
+    audioSystem.play("close");
     // Remove opening animation
     windowElement.classList.remove("window-opening");
 
